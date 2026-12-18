@@ -10,7 +10,7 @@ authors:
   - given-names: Wai Yie
     family-names: Leong
     email: waiyie@gmail.com
-repository-code: "https://github.com/<account>/two-bits-per-channel"
+repository-code: "https://github.com/chenwwayne/two-bits-per-channel"
 abstract: >-
   Public implementation and result assets for cloud-to-edge feature
   transmission in on-device few-shot CLIP adaptation.
