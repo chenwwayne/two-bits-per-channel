@@ -15,8 +15,8 @@ from pathlib import Path
 
 import torch
 
-from npu_clip.edge_train import CachedFeatureDataset, edge_train
-from npu_clip.msn import CECLIPSideNetwork
+from edge_train import CachedFeatureDataset, edge_train
+from msn import CECLIPSideNetwork
 
 
 def _make_synthetic_features(
@@ -196,7 +196,7 @@ def test_cached_feature_dataset() -> None:
 
 def test_int8_quantization_roundtrip() -> None:
     """Verify INT8 quantization → dequantization preserves values within tolerance."""
-    from npu_clip.cloud_extract import _quantize_tensor_per_channel
+    from cloud_extract import _quantize_tensor_per_channel
 
     original = torch.randn(3, 5, 16) * 10  # 3 layers, moderate magnitude
     quantized, scales = _quantize_tensor_per_channel(original)
@@ -213,7 +213,7 @@ def test_int8_quantization_roundtrip() -> None:
 
 def test_int4_quantization_roundtrip() -> None:
     """INT4 has larger quantization error than INT8 but still bounded."""
-    from npu_clip.cloud_extract import _quantize_tensor_per_channel
+    from cloud_extract import _quantize_tensor_per_channel
 
     original = torch.randn(3, 5, 16) * 10
 
@@ -236,7 +236,7 @@ def test_int4_quantization_roundtrip() -> None:
 
 def test_int4_edge_training() -> None:
     """edge_train should work end-to-end with INT4 quantized features."""
-    from npu_clip.cloud_extract import _quantize_features
+    from cloud_extract import _quantize_features
 
     config = {
         "model": {
@@ -313,7 +313,7 @@ def test_int4_edge_training() -> None:
 
 def test_int8_features_dequantize_in_dataset() -> None:
     """CachedFeatureDataset should dequantize INT8 features to FP32 on access."""
-    from npu_clip.cloud_extract import _quantize_features
+    from cloud_extract import _quantize_features
 
     original = torch.randn(3, 5, 16)
     quantized, scales = _quantize_features(original, "int8")
@@ -341,7 +341,7 @@ def test_int8_features_dequantize_in_dataset() -> None:
 
 def test_edge_train_with_int8_features() -> None:
     """edge_train should work end-to-end with INT8 quantized features."""
-    from npu_clip.cloud_extract import _quantize_features
+    from cloud_extract import _quantize_features
 
     config = {
         "model": {

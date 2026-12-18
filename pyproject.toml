@@ -18,11 +18,25 @@ dependencies = [
 ]
 
 [project.scripts]
-npu-clip = "npu_clip.cli:main"
+two-bits = "cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+  "backbone",
+  "cli",
+  "cloud_extract",
+  "config",
+  "data",
+  "edge_train",
+  "engine",
+  "export",
+  "hailo",
+  "msn",
+  "prepare",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 

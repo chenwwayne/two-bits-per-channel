@@ -15,9 +15,9 @@ from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
-from .backbone import FrozenCLIPBackbone, TextCloudFeatures
-from .data import CoOpSplitDataset, ImageNetDataset, clip_transform
-from .msn import CECLIPSideNetwork, ceclip_loss
+from backbone import FrozenCLIPBackbone, TextCloudFeatures
+from data import CoOpSplitDataset, ImageNetDataset, clip_transform
+from msn import CECLIPSideNetwork, ceclip_loss
 
 
 @dataclass

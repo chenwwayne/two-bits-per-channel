@@ -2,7 +2,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from npu_clip.data import ImageNetDataset
+from data import ImageNetDataset
 
 
 def test_imagenet_reader_uses_synset_order_and_fewshot(tmp_path: Path) -> None:

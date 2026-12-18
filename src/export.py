@@ -8,9 +8,9 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from .config import load_config
-from .data import CoOpSplitDataset, clip_transform
-from .engine import build_backbone, build_side_network, encode_prompts
+from config import load_config
+from data import CoOpSplitDataset, clip_transform
+from engine import build_backbone, build_side_network, encode_prompts
 
 
 class ImageSideExport(nn.Module):

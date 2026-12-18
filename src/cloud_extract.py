@@ -21,9 +21,9 @@ from torch import Tensor
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from .backbone import FrozenCLIPBackbone, ImageCloudFeatures, TextCloudFeatures
-from .data import CoOpSplitDataset, ImageNetDataset, clip_transform
-from .engine import build_backbone, build_datasets, encode_prompts
+from backbone import FrozenCLIPBackbone, ImageCloudFeatures, TextCloudFeatures
+from data import CoOpSplitDataset, ImageNetDataset, clip_transform
+from engine import build_backbone, build_datasets, encode_prompts
 
 
 def extract_cloud_features(

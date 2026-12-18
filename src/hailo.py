@@ -9,10 +9,10 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
-from .config import load_config
-from .data import CoOpSplitDataset, clip_transform
-from .engine import build_backbone, build_datasets, build_side_network, encode_prompts
-from .msn import CECLIPSideNetwork, MSNLayer
+from config import load_config
+from data import CoOpSplitDataset, clip_transform
+from engine import build_backbone, build_datasets, build_side_network, encode_prompts
+from msn import CECLIPSideNetwork, MSNLayer
 
 
 def _linear_as_conv(linear: nn.Linear, scale: float = 1.0) -> nn.Conv2d:

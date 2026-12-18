@@ -5,7 +5,7 @@ The entire training loop runs without any GPU and without the frozen CLIP
 model — only the 0.72M-parameter side network is in memory.
 
 Typical usage on Orange Pi 5 (RK3588):
-    python -m npu_clip.cli edge-train \\
+    python -m cli edge-train \\
         --feature-dir features/eurosat_seed1 \\
         --config configs/ceclip_vitb16_live_lrd.yaml \\
         --output-dir outputs/eurosat_edge_trained
@@ -33,8 +33,8 @@ from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
-from .config import load_config
-from .msn import CECLIPSideNetwork, ceclip_loss
+from config import load_config
+from msn import CECLIPSideNetwork, ceclip_loss
 
 
 class CachedFeatureDataset(Dataset):

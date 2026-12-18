@@ -51,7 +51,7 @@ Additional public figures:
 ## Repository layout
 
 ```text
-src/npu_clip/       Python package for extraction, training, and export
+src/                Python modules for extraction, training, and export
 configs/            Reproducible public configuration
 scripts/            Dataset preparation and hardware validation utilities
 tests/              Unit tests for data handling and receiver computation
@@ -90,7 +90,7 @@ curated result files below.
 Inspect the configured model and transfer shape:
 
 ```bash
-npu-clip inspect --config configs/default.yaml
+two-bits inspect --config configs/default.yaml
 ```
 
 Prepare a public benchmark dataset:
@@ -102,7 +102,7 @@ python scripts/prepare_datasets.py --dataset eurosat
 Run receiver adaptation on a configured dataset:
 
 ```bash
-npu-clip train \
+two-bits train \
   --config configs/default.yaml \
   --data-name eurosat \
   --data-root data/eurosat \
@@ -113,13 +113,13 @@ npu-clip train \
 Extract features on a GPU machine and train the receiver from cached features:
 
 ```bash
-npu-clip cloud-extract \
+two-bits cloud-extract \
   --config configs/default.yaml \
   --seed 1 \
   --device cuda:0 \
   --output-dir features/eurosat_seed1
 
-npu-clip edge-train \
+two-bits edge-train \
   --config configs/default.yaml \
   --feature-dir features/eurosat_seed1 \
   --seed 1 \

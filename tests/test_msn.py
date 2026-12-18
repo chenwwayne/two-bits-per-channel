@@ -1,6 +1,6 @@
 import torch
 
-from npu_clip.msn import CECLIPSideNetwork, ceclip_loss
+from msn import CECLIPSideNetwork, ceclip_loss
 
 
 def test_reported_parameter_count_and_shapes() -> None:

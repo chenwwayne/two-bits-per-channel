@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from npu_clip.hailo import export_hailo_bundle
+from hailo import export_hailo_bundle
 
 
 def main() -> None:

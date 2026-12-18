@@ -7,10 +7,10 @@ from pathlib import Path
 
 import torch
 
-from .config import load_config
-from .engine import train_one_seed
-from .msn import CECLIPSideNetwork
-from .prepare import prepare_eurosat
+from config import load_config
+from engine import train_one_seed
+from msn import CECLIPSideNetwork
+from prepare import prepare_eurosat
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -97,7 +97,7 @@ def main() -> None:
         return
 
     if args.command == "edge-train":
-        from .edge_train import edge_train
+        from edge_train import edge_train
         config = load_config(args.config)
         result = edge_train(config, args.feature_dir, args.output_dir, args.seed)
         print(json.dumps({
@@ -125,7 +125,7 @@ def main() -> None:
         config["output_dir"] = args.output_dir
 
     if args.command == "cloud-extract":
-        from .cloud_extract import extract_cloud_features
+        from cloud_extract import extract_cloud_features
         device = args.device
         if device.startswith("cuda") and not torch.cuda.is_available():
             raise RuntimeError("CUDA was requested but is not available")
