@@ -1,0 +1,36 @@
+model:
+  name: ViT-B-16
+  pretrained: weights/ViT-B-16.pt
+  force_quick_gelu: true
+  side_start_layer: 5
+  side_end_layer: 12
+  visual_width: 768
+  text_width: 512
+  embedding_dim: 512
+  shared_dim: 32
+  rank: 2
+  residual_alpha: 0.01
+  keep_ratio: 0.30
+  prompt: "a photo of a {}."
+
+train:
+  shots: 16
+  epochs: 40
+  batch_size: 8
+  lr: 0.003
+  momentum: 0.9
+  weight_decay: 0.0005
+  consistency_lambda: 8.0
+  seeds: [1, 2, 3]
+  workers: 8
+  amp: false
+  random_resized_crop_scale: [0.08, 1.0]
+  augmentation: none
+
+data:
+  name: eurosat
+  root: data/eurosat
+  split: data/eurosat/split_zhou_EuroSAT.json
+
+# Keep generated checkpoints outside the repository.
+output_dir: outputs/eurosat_16shot

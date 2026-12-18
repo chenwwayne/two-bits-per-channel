@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated paper."
+title: "Two Bits per Channel: Near-Lossless Compression of Cloud-to-Edge Feature Transmission for On-Device Few-Shot Adaptation"
+type: software
+authors:
+  - given-names: Wei-Wei
+    family-names: Chen
+  - given-names: Yinping
+    family-names: Liao
+  - given-names: Wai Yie
+    family-names: Leong
+    email: waiyie@gmail.com
+repository-code: "https://github.com/<account>/two-bits-per-channel"
+abstract: >-
+  Public implementation and result assets for cloud-to-edge feature
+  transmission in on-device few-shot CLIP adaptation.
+keywords:
+  - CLIP
+  - cloud-edge collaboration
+  - feature transmission
+  - quantization
+  - edge AI
+  - NPU
+license: "NOASSERTION"
+version: 0.1.0

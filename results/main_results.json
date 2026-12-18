@@ -1,0 +1,71 @@
+{
+  "evaluation": {
+    "datasets": [
+      "Caltech101",
+      "DTD",
+      "EuroSAT",
+      "FGVC-Aircraft",
+      "Oxford-Flowers",
+      "Oxford-IIIT Pets"
+    ],
+    "shots": 16,
+    "seeds": [1, 2, 3],
+    "test_protocol": "complete public test splits",
+    "payload_unit": "kB/image, where 1 kB = 1024 bytes"
+  },
+  "methods": [
+    {
+      "name": "Full-token FP32 reference",
+      "payload_kb_per_image": 4840,
+      "compression": 1,
+      "mean_accuracy_percent": 80.83,
+      "mean_delta_pp": 0.0
+    },
+    {
+      "name": "CE-CLIP INT8 reference",
+      "payload_kb_per_image": 372,
+      "compression": 13,
+      "mean_accuracy_percent": 80.84,
+      "mean_delta_pp": 0.01
+    },
+    {
+      "name": "Per-channel, 3-bit",
+      "payload_kb_per_image": 147,
+      "compression": 32,
+      "mean_accuracy_percent": 80.66,
+      "mean_delta_pp": -0.17
+    },
+    {
+      "name": "Per-channel, 2-bit",
+      "payload_kb_per_image": 102,
+      "compression": 46,
+      "mean_accuracy_percent": 80.04,
+      "mean_delta_pp": -0.79
+    },
+    {
+      "name": "Per-channel, 2-bit + final-layer protection",
+      "payload_kb_per_image": 136,
+      "compression": 35,
+      "mean_accuracy_percent": 80.84,
+      "mean_delta_pp": 0.01
+    }
+  ],
+  "dataset_accuracy_percent": {
+    "zero_shot_clip": {
+      "Caltech101": 93.31,
+      "DTD": 44.39,
+      "EuroSAT": 42.21,
+      "FGVC-Aircraft": 23.88,
+      "Oxford-Flowers": 67.40,
+      "Oxford-IIIT Pets": 88.25
+    },
+    "adapted_receiver_fp32": {
+      "Caltech101": 95.90,
+      "DTD": 71.93,
+      "EuroSAT": 85.96,
+      "FGVC-Aircraft": 44.57,
+      "Oxford-Flowers": 96.95,
+      "Oxford-IIIT Pets": 89.69
+    }
+  }
+}

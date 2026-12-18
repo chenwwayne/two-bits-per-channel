@@ -1,0 +1,10 @@
+{
+  "device": "Raspberry Pi 5 + Hailo-8L",
+  "dataset": "EuroSAT",
+  "n": 8100,
+  "accuracy_2bit_on_hailo_int8": 85.81,
+  "latency_s_per_call_incl_process": 0.0914,
+  "note": "Full-test composite path: 2-bit features with INT8 weights; latency includes process spawn; pure NPU benchmark is reported separately.",
+  "spot_cosine_vs_expected": 0.9767144918441772,
+  "hef": "artifacts/hailo8l_seed1_live_lrd/ceclip_visual_msn.hef"
+}

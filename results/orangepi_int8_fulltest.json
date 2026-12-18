@@ -1,0 +1,14 @@
+{
+  "npu_model": "p2_board_int8.rknn",
+  "weight_precision": "INT8",
+  "feature_payload": "2-bit per-channel with L12 at 8-bit",
+  "calibration_samples": 128,
+  "n_test": 8100,
+  "accuracy": 86.54,
+  "latency_ms_mean": 6.683,
+  "latency_ms_p50": 6.294,
+  "latency_ms_p95": 8.085,
+  "throughput_fps": 149.6,
+  "npu_cpu_cosine_mean": 0.99743,
+  "npu_cpu_cosine_min": 0.99637
+}

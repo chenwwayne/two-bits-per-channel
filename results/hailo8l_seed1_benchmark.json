@@ -1,0 +1,11 @@
+{
+  "input_name": "ceclip_visual_msn/input_layer1",
+  "output_name": "ceclip_visual_msn/slice9",
+  "input_bytes": 1474560,
+  "output_bytes": 3072,
+  "latency_ms_mean": 3.304637,
+  "latency_ms_p50": 3.297436,
+  "latency_ms_p95": 3.368978,
+  "process_peak_rss_mib": 30.183594,
+  "runs": 100
+}

@@ -1,0 +1,7 @@
+{
+  "raw_max_abs_error": 0.256186992,
+  "raw_cosine": 0.897863269,
+  "embedding_max_abs_error": 0.032672655,
+  "embedding_cosine": 0.976986647,
+  "prediction": 0
+}
